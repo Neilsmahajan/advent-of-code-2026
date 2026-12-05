@@ -1,0 +1,13 @@
+# Puzzle inputs are personal to each account and Advent of Code asks that
+# they not be shared. Examples go in the test files instead.
+internal/days/*/*.txt
+
+bin/
+*.test
+*.out
+go.work
+go.work.sum
+.env
+.DS_Store
+.idea/
+.vscode/
