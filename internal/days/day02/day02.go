@@ -2,6 +2,8 @@
 package day02
 
 import (
+	"fmt"
+
 	"github.com/neilsmahajan/advent-of-code-2026/internal/aoc"
 )
 
@@ -41,6 +43,45 @@ func Part1(input string) (any, error) {
 	return totalTraveled, nil
 }
 
+func getBestColor(remainingCount map[rune]int, currPos position) rune {
+	var bestColor rune
+	longestTraveled := 0
+	for color, count := range remainingCount {
+		if count < 1 {
+			continue
+		}
+		beforePos := currPos
+		traveled := currPos.moveDistance(color)
+		if traveled > longestTraveled {
+			longestTraveled = traveled
+			bestColor = color
+		}
+		currPos = beforePos
+	}
+	return bestColor
+}
+
 func Part2(input string) (any, error) {
-	return nil, aoc.ErrNotImplemented
+	pos := &position{0}
+	totalTraveled := 0
+	remainingCount := map[rune]int{}
+	for _, color := range input {
+		if _, found := remainingCount[color]; !found {
+			remainingCount[color] = 0
+		}
+		remainingCount[color]++
+	}
+	fmt.Printf("remaining count: %v\n", remainingCount)
+
+	for len(remainingCount) > 0 {
+		currPos := *pos
+		bestColor := getBestColor(remainingCount, currPos)
+		totalTraveled += pos.moveDistance(bestColor)
+		remainingCount[bestColor]--
+		if remainingCount[bestColor] < 1 {
+			delete(remainingCount, bestColor)
+		}
+	}
+
+	return totalTraveled, nil
 }
