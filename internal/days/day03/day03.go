@@ -33,6 +33,31 @@ func countSquares(table [][]point, startPnt point) int {
 	return numSquares
 }
 
+func isHash(table [][]point, x, y int) bool {
+	return y >= 0 && y < len(table) && x >= 0 && x < len(table[y]) && table[y][x].val == '#'
+}
+
+func isRotatingSquare(table [][]point, p point, dy, dx int) bool {
+	return isHash(table, p.x, p.y) &&
+		isHash(table, p.x+dx, p.y+dy) &&
+		isHash(table, p.x+dx-dy, p.y+dy+dx) &&
+		isHash(table, p.x-dy, p.y+dx)
+}
+
+func countRotatingSquares(table [][]point, startPnt point) int {
+	depthY := len(table) - startPnt.y
+	depthX := len(table[startPnt.y]) - startPnt.x
+	n := 0
+	for dy := range depthY {
+		for dx := 1; dx < depthX; dx++ {
+			if isRotatingSquare(table, startPnt, dy, dx) {
+				n++
+			}
+		}
+	}
+	return n
+}
+
 func createTable(input string) [][]point {
 	table := [][]point{}
 	rows := strings.Split(strings.TrimSpace(input), "\n")
@@ -52,6 +77,7 @@ func createTable(input string) [][]point {
 	}
 	return table
 }
+
 func Part1(input string) (any, error) {
 	table := createTable(input)
 	totalSquares := 0
@@ -65,5 +91,13 @@ func Part1(input string) (any, error) {
 }
 
 func Part2(input string) (any, error) {
-	return nil, aoc.ErrNotImplemented
+	table := createTable(input)
+	totalSquares := 0
+	for y := range len(table) {
+		for x := range len(table[y]) {
+			startPnt := table[y][x]
+			totalSquares += countRotatingSquares(table, startPnt)
+		}
+	}
+	return totalSquares, nil
 }
