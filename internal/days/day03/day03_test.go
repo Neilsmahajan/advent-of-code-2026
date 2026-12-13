@@ -7,13 +7,116 @@ import (
 )
 
 // Paste the example from the puzzle text here.
-const example = `
-`
+type example struct {
+	input string
+	want  int
+}
+
+var examples = []example{
+	{
+		input: `
+#...#
+.....
+.....
+.....
+#...#
+`,
+		want: 1,
+	}, {
+		input: `
+.#..#
+.....
+.....
+.#..#
+.....
+`,
+		want: 1,
+	}, {
+		input: `
+.....
+.....
+.##..
+.##..
+.....
+`,
+		want: 1,
+	}, {
+		input: `
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+`,
+		want: 1,
+	}, {
+		input: `
+#..#
+.##.
+.##.
+#..#
+`,
+		want: 2,
+	}, {
+		input: `
+#...#
+.....
+..#.#
+.....
+#.#.#
+`,
+		want: 2,
+	}, {
+		input: `
+#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#		
+`,
+		want: 2,
+	}, {
+		input: `
+
+.##..
+.##.#
+.....
+#.##.
+..##.
+		
+`,
+		want: 2,
+	}, {
+		input: `
+#.#.#
+.....
+#.#.#
+.....
+#.#.#		
+`,
+		want: 5,
+	}, {
+		input: `
+#####
+#####
+#####
+#####
+#####		
+`,
+		want: 30,
+	},
+}
 
 func TestPart1(t *testing.T) {
-	aoc.Check(t, Part1, example, nil) // replace nil with the example answer
+	for _, ex := range examples {
+		aoc.Check(t, Part1, ex.input, ex.want) // replace nil with the example answer
+	}
 }
 
 func TestPart2(t *testing.T) {
-	aoc.Check(t, Part2, example, nil)
+	for _, ex := range examples {
+		aoc.Check(t, Part2, ex.input, ex.want)
+	}
 }
